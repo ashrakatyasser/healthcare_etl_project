@@ -2,12 +2,8 @@ import csv
 import json
 from pathlib import Path
 
-
 def load_outputs(approved, rejected, out_dir: Path):
-    """Write the 3 output files and return the summary dict.
 
-    See page 4 of project_brief.pdf for the summary keys.
-    """
     out_dir.mkdir(parents=True, exist_ok=True)
 
     approved_path = out_dir / "approved_claims.csv"

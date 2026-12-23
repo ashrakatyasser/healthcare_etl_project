@@ -8,9 +8,7 @@ from development.transformation import parse_positive_cost, transform_claims
 
 
 def run_pipeline(base: Path):
-    """Extract -> Transform -> Load. Return the summary dict."""
 
-   
     raw_dir = base / "data" / "raw"
     policy_path = raw_dir / "insurance_policies.json"
     out_dir = base / "output"
