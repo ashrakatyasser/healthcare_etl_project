@@ -1,6 +1,4 @@
-"""NileCare Healthcare Claims ETL Pipeline."""
 from pathlib import Path
-
 from development.extraction import extract_claims, load_policies
 from development.helpers import clean_code, clean_name
 from development.loading import load_outputs
