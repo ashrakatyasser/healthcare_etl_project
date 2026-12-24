@@ -2,6 +2,7 @@
 import csv
 import json
 from pathlib import Path
+from development.helpers import clean_code
 
 
 def extract_claims(raw_dir: Path):
@@ -25,8 +26,8 @@ def load_policies(json_path: Path):
         return {}, {}, 0.0
 
     active_tiers = {
-        policy["patient_id"]: policy["tier"]
-        for policy in data["policies"]
-        if policy["active"] is True
+         clean_code(policy["patient_id"]): policy["tier"].strip().upper()
+         for policy in data["policies"]
+         if policy["active"] is True
     }
     return active_tiers, data["coverage_rates"], float(data["max_claim_limit"])

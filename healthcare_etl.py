@@ -12,25 +12,18 @@ def run_pipeline(base: Path):
     raw_dir = base / "data" / "raw"
     policy_path = raw_dir / "insurance_policies.json"
     out_dir = base / "output"
-
     
     active_tiers, coverage_rates, max_limit = load_policies(policy_path)
 
-   
     raw_rows = extract_claims(raw_dir)
 
-   
     approved, rejected = transform_claims(
         raw_rows, active_tiers, coverage_rates, max_limit
     )
 
-  
     summary = load_outputs(approved, rejected, out_dir)
 
     return summary
-
-
-
 
 if __name__ == "__main__":
     assert clean_name(" ahmed hassan ") == "Ahmed Hassan"
@@ -40,7 +33,11 @@ if __name__ == "__main__":
     assert parse_positive_cost("abc") is None
 
     summary = run_pipeline(Path(__file__).parent)
+
+    print("\nActual Summary:")
+    print(summary)
     assert summary["total_approved"] == 23
     assert summary["total_rejected"] == 17
     assert summary["total_insurer_payout"] == 9733.0
+
     print("All ETL pipeline tests passed!")

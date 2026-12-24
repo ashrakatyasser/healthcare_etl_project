@@ -44,8 +44,9 @@ def transform_claims(raw_rows, active_tiers, coverage_rates, max_limit):
             "cost": cost,
             "date": claim_date,
             "clinic": row["clinic"],
+            "tier": tier,
             "insurer_pays": insurer_pays,
             "patient_pays": patient_pays
-        }
+}
         approved.append(clean_record)
     return approved, rejected
